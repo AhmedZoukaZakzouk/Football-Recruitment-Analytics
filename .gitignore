@@ -1,0 +1,12 @@
+data/raw/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.dvi
+*.fmt
+*.synctex.gz
+.env
+*secret*
+.venv/
