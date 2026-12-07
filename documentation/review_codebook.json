@@ -1,0 +1,212 @@
+[
+  {
+    "variable": "observation_id",
+    "definition": "Sequential signing observation number, used for audit rather than prediction.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "player_id",
+    "definition": "Source player key used privately for joins and repeated-player clustering; omit from public page.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "transfer_date",
+    "definition": "Primary recorded signing date; period July 1 2015 through June 30 2021.",
+    "type": "str",
+    "missing": 0
+  },
+  {
+    "variable": "signing_season",
+    "definition": "Start year of signing season, with July 1 as the season boundary.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "signing_year",
+    "definition": "Calendar year of signing; retained for audit, not in the revised model.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "from_club_id",
+    "definition": "Source origin-club key, used privately for exact matching.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "to_club_id",
+    "definition": "Source buying-club key, used privately for exact matching.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "age",
+    "definition": "Days from source birth date to signing divided by 365.2425; birth date is not exported.",
+    "type": "float64",
+    "missing": 0
+  },
+  {
+    "variable": "acquisition_fee_eur",
+    "definition": "Primary positive recorded acquisition fee in EUR; not total acquisition cost.",
+    "type": "float64",
+    "missing": 0
+  },
+  {
+    "variable": "signing_value_eur",
+    "definition": "Primary estimated market valuation at signing, EUR; one missing retained.",
+    "type": "float64",
+    "missing": 1
+  },
+  {
+    "variable": "future_value_eur",
+    "definition": "Latest valuation within 180 days before the third signing anniversary, EUR; not revenue.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "followup_date",
+    "definition": "Third calendar anniversary of signing.",
+    "type": "str",
+    "missing": 0
+  },
+  {
+    "variable": "followup_valuation_date",
+    "definition": "Actual selected valuation date, no later than the follow-up date.",
+    "type": "str",
+    "missing": 0
+  },
+  {
+    "variable": "valuation_change_eur",
+    "definition": "Future valuation minus signing valuation, EUR; neither transfer fee surplus nor profit.",
+    "type": "float64",
+    "missing": 1
+  },
+  {
+    "variable": "position_group",
+    "definition": "Consolidation of supplemental transfer-list field position; used descriptively only.",
+    "type": "str",
+    "missing": 0
+  },
+  {
+    "variable": "player_pos",
+    "definition": "Supplemental transfer-list role abbreviation; historical tactical correctness not independently verified.",
+    "type": "str",
+    "missing": 0
+  },
+  {
+    "variable": "source_league",
+    "definition": "Modal origin-club domestic competition during 365 days before signing; UNOBSERVED for missing match coverage.",
+    "type": "str",
+    "missing": 0
+  },
+  {
+    "variable": "destination_league",
+    "definition": "Supplemental signing-season destination league; only the five major domestic leagues retained.",
+    "type": "str",
+    "missing": 0
+  },
+  {
+    "variable": "prior_minutes",
+    "definition": "Recorded domestic league minutes during 365 days before signing; rows with missing coverage excluded.",
+    "type": "float64",
+    "missing": 0
+  },
+  {
+    "variable": "prior_goals",
+    "definition": "Recorded domestic league goals during the 365-day prior window.",
+    "type": "float64",
+    "missing": 0
+  },
+  {
+    "variable": "prior_assists",
+    "definition": "Recorded domestic league assists during the 365-day prior window.",
+    "type": "float64",
+    "missing": 0
+  },
+  {
+    "variable": "prior_appearances",
+    "definition": "Number of recorded player appearance rows in the domestic league during the prior window.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "post_minutes",
+    "definition": "Recorded minutes for the buying club in its domestic league during the first 365 days.",
+    "type": "float64",
+    "missing": 0
+  },
+  {
+    "variable": "club_matches",
+    "definition": "Buying-club fixtures recorded in its selected domestic league during first 365 days.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "first_year_minutes_share",
+    "definition": "post_minutes divided by (90 times club_matches); share of available minutes for one player, not total team player-minutes.",
+    "type": "float64",
+    "missing": 0
+  },
+  {
+    "variable": "sporting_success",
+    "definition": "1 if first_year_minutes_share is at least 0.50, otherwise 0.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "buyer_prior_matches",
+    "definition": "Number of recorded buying-club domestic league games in 365 days strictly before signing.",
+    "type": "int64",
+    "missing": 0
+  },
+  {
+    "variable": "buyer_prior_ppg",
+    "definition": "Buying-club points per covered prior match if at least 20 matches observed; otherwise missing.",
+    "type": "float64",
+    "missing": 81
+  },
+  {
+    "variable": "buyer_prior_strength",
+    "definition": "High if prior PPG at least 1.75; Low if below 1.25; Middle otherwise; Unobserved if fewer than 20 prior games.",
+    "type": "str",
+    "missing": 0
+  },
+  {
+    "variable": "post_match_appearance_coverage",
+    "definition": "Fraction of observed buying-club league fixtures with at least 11 player appearance records; require at least 0.95.",
+    "type": "float64",
+    "missing": 0
+  },
+  {
+    "variable": "fee_difference_eur",
+    "definition": "Primary acquisition fee minus supplemental fee; missing if supplemental fee absent.",
+    "type": "float64",
+    "missing": 2
+  },
+  {
+    "variable": "resale_status",
+    "definition": "Classification of first recorded departure within three years, with unverified types and loans kept separate.",
+    "type": "str",
+    "missing": 0
+  },
+  {
+    "variable": "resale_fee_eur",
+    "definition": "Supplemental fee for corroborated permanent first departure; confirmed free departure counted as zero, unknown fee stays missing.",
+    "type": "float64",
+    "missing": 1080
+  },
+  {
+    "variable": "observed_fee_surplus_eur",
+    "definition": "Known permanent first-departure fee minus primary acquisition fee; excludes all other costs and selected sample only.",
+    "type": "float64",
+    "missing": 1080
+  },
+  {
+    "variable": "first_departure_date",
+    "definition": "First recorded departure date within follow-up window if any.",
+    "type": "str",
+    "missing": 529
+  }
+]

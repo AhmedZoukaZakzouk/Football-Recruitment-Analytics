@@ -10,3 +10,5 @@ __pycache__/
 .env
 *secret*
 .venv/
+documentation/research_20261207/
+presentation/.build*/

@@ -17,3 +17,10 @@ Actions: found earlier pilot zip; downloaded full database; installed isolated r
 Loop back: realized profit and permanent-signing design could not be verified because transfer type is missing and zero fee has ambiguous semantics. Used a clearly labeled provisional paid-move sample with three-year estimated value and first-year playing contribution. No raw rows modified, no realized profit inferred.
 
 Errors caught: DuckDB 2 relation API changed; replaced fetchone with fetchall indexing. Local LaTeX configuration lacked formats and font map; repaired runtime-only configuration. Initial browser installation route failed; used isolated portable Chromium for QA. None of these errors changed the raw data.
+
+## December 7 2026 autonomous review
+User prompt: "go ahead, I will review anyway". Existing authorization: carry out remaining analysis and drafting with routine decisions documented for later review.
+Actions: source screening; exact supplemental matching; complete-season restriction; non-loan confirmation; prior and post appearance coverage audit; conditional exit classification; revised model plan using only pre-signing data; player-cluster bootstrap; model diagnostic and scenario completion; reports, workbook and presentation drafts.
+User-supplied direction retained: sporting and financial business framing, position by source league central, broad club pool and low-friction work.
+Corrections recorded: removed future-inferred destination and unverified role from predictors; stopped interpreting valuation as profit; retained negative linear valuations and out-of-range probabilities; no automatic outlier deletion. Supplement match initially had text/numeric club IDs and was repaired with explicit numeric coercion and ambiguous-key exclusion.
+Earlier record did not document true contemporaneous expectations; current rationale is labeled retrospective. No completed student reflection or recording is invented.
