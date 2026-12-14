@@ -1,0 +1,40 @@
+{
+  "commit": "a4541cc607575c9c4b82103cbd742147b5d52538",
+  "ambiguous_incoming_rows_excluded": 30,
+  "matching": "Player ID + July signing season + exact normalized buyer and seller names; no fuzzy matches. Club-name differences can cause missed matches.",
+  "valuation_snapshot_max": "2026-06-12",
+  "latest_signing_for_full_three_year_elapsed": "2023-06-12",
+  "seasons": [
+    {
+      "season": 2020,
+      "primary_positive_fee": 1093,
+      "exact_match": 233,
+      "corroborated_nonloan": 233,
+      "otherwise_model_eligible_before_postcoverage": 176,
+      "nonloan_mature": 233,
+      "fee_disagreement_gt1": 2,
+      "passes_postcoverage": 172
+    },
+    {
+      "season": 2021,
+      "primary_positive_fee": 1352,
+      "exact_match": 288,
+      "corroborated_nonloan": 288,
+      "otherwise_model_eligible_before_postcoverage": 211,
+      "nonloan_mature": 288,
+      "fee_disagreement_gt1": 2,
+      "passes_postcoverage": 211
+    },
+    {
+      "season": 2022,
+      "primary_positive_fee": 1739,
+      "exact_match": 405,
+      "corroborated_nonloan": 405,
+      "otherwise_model_eligible_before_postcoverage": 281,
+      "nonloan_mature": 405,
+      "fee_disagreement_gt1": 6,
+      "passes_postcoverage": 281
+    }
+  ],
+  "scope": "Feasibility audit only. No new signings added to production cohort; Post-match completeness checked; source terms remain open. Published parser marks loan fees, loans and loan ends as loans; comparison uses positive primary fees and matched non-loan rows. This does not prove original-source collection rights."
+}

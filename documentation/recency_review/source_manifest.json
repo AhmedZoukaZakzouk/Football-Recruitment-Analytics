@@ -1,0 +1,127 @@
+{
+  "retrieved": "2026-12-14",
+  "commit": "a4541cc607575c9c4b82103cbd742147b5d52538",
+  "files": [
+    {
+      "path": "premier_league/2020.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/premier_league/2020.csv",
+      "sha256": "6903f6150a946f4ce682bba41b09e3ebe4e334ade9ccbefd422a719e91101956",
+      "bytes": 66636
+    },
+    {
+      "path": "premier_league/2021.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/premier_league/2021.csv",
+      "sha256": "ad802310a30fbc756cc411f40db64e1750a95c926b4aac908c3c36ce3de58cb9",
+      "bytes": 66515
+    },
+    {
+      "path": "premier_league/2022.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/premier_league/2022.csv",
+      "sha256": "0e569aff30e87559db33a8f2edae665357a955621f90a7b0e6b4ba510b619e38",
+      "bytes": 78384
+    },
+    {
+      "path": "premier_league/2023.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/premier_league/2023.csv",
+      "sha256": "7701c57e401c59b5d3d532cfb37891eb8fc4a84aea281baa019ab2b3b777850d",
+      "bytes": 79490
+    },
+    {
+      "path": "laliga/2020.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/laliga/2020.csv",
+      "sha256": "606adb06d57981a699f1a709834fd8718a6dfb31ff0e6aac5bb60d5ad7567bd6",
+      "bytes": 59342
+    },
+    {
+      "path": "laliga/2021.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/laliga/2021.csv",
+      "sha256": "afebb49366c2513ef181b71cfb091cb9ea1d82be2d36447be4fe2e3aeb96e66c",
+      "bytes": 60352
+    },
+    {
+      "path": "laliga/2022.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/laliga/2022.csv",
+      "sha256": "65218fe594b8306d4a8afd4204768c22141fb6311031f6d190d92220b26a2811",
+      "bytes": 69788
+    },
+    {
+      "path": "laliga/2023.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/laliga/2023.csv",
+      "sha256": "32983145ed78e6b66c65006b0f8b9a59e0286a8cc272dec586b3e6608922a12e",
+      "bytes": 69011
+    },
+    {
+      "path": "bundesliga/2020.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/bundesliga/2020.csv",
+      "sha256": "b5b5d917287b7493d1bdc0a6ace448cb50bb74164e9e1fb5337a6211b48af444",
+      "bytes": 51979
+    },
+    {
+      "path": "bundesliga/2021.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/bundesliga/2021.csv",
+      "sha256": "84a87f6621aa51285140e35c68c7f2a29bbf418d0b2542c79e4cba160c8d5dfc",
+      "bytes": 61064
+    },
+    {
+      "path": "bundesliga/2022.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/bundesliga/2022.csv",
+      "sha256": "f066773ec667adfa033ebabdf0bb21156b372dec706462c49ebcc3f7c1e0e34a",
+      "bytes": 68424
+    },
+    {
+      "path": "bundesliga/2023.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/bundesliga/2023.csv",
+      "sha256": "ba323001348ec1f140098b9532b3498bc2bbe7bcbb0559840718612956e3edda",
+      "bytes": 67152
+    },
+    {
+      "path": "serie_a/2020.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/serie_a/2020.csv",
+      "sha256": "01cb48883d1b363f7141d7fa62aadc7af963504f91ca5d4247ac6c7e3ea01dee",
+      "bytes": 122453
+    },
+    {
+      "path": "serie_a/2021.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/serie_a/2021.csv",
+      "sha256": "f4aa32a7bc309743b07cf7c9fb382162ea72a8914f8fbf42780aaac518ff087f",
+      "bytes": 131283
+    },
+    {
+      "path": "serie_a/2022.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/serie_a/2022.csv",
+      "sha256": "4a1bd73b812d612e985533ee260aec5ba3050e475928574d649260d5e1b668a9",
+      "bytes": 135759
+    },
+    {
+      "path": "serie_a/2023.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/serie_a/2023.csv",
+      "sha256": "bb5749d32750186626684571e69d914c6f6603c66a3ea0ede33f9fd9e7d5ed8a",
+      "bytes": 126024
+    },
+    {
+      "path": "ligue_1/2020.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/ligue_1/2020.csv",
+      "sha256": "6f41cd30a397f3dfa542d30d3dab1ff940a08100e9b84880aeec19226d13c8a6",
+      "bytes": 60185
+    },
+    {
+      "path": "ligue_1/2021.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/ligue_1/2021.csv",
+      "sha256": "799dd6611092c80bd022473556a5a62afa0f6ff6988955645e446e7c5d7517bd",
+      "bytes": 68081
+    },
+    {
+      "path": "ligue_1/2022.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/ligue_1/2022.csv",
+      "sha256": "7202dad3a36a4d1861d734aff89d73be76320039249d30c46778de97cc4883eb",
+      "bytes": 82261
+    },
+    {
+      "path": "ligue_1/2023.csv",
+      "url": "https://raw.githubusercontent.com/eordo/transfermarkt-data/a4541cc607575c9c4b82103cbd742147b5d52538/ligue_1/2023.csv",
+      "sha256": "eb82515736cbbeaab2a4f9f3d0dc77aff39a4ac4506e1d56bee8d135ef6d3aa6",
+      "bytes": 77175
+    }
+  ],
+  "status": "Candidate source, not yet adopted; no explicit license verified; names kept only in raw/memory matching."
+}

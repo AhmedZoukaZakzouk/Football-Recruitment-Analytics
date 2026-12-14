@@ -23,3 +23,6 @@ The original main models still contain all 1282 rows of their processed cohort. 
 
 ## Remaining review
 Source terms and public linkage identifiers; other eligibility rules; user predictor reasoning; guided numeric verification; user-written findings and final reflection; consolidate all approved changes in report, HTML, slides and workbook; compile final Overleaf; publish and test final repository/Pages. No public publication or email has occurred.
+
+## Recency decision
+User questioned the 2021 cutoff and chose A (investigate newer transfer-type records to extend the main sample). Audit supports 492 candidate additions in 2021/22–2022/23 with latest fully elapsed signing date June 12, 2023 under the existing valuation snapshot. Production models/reports remain unchanged pending versioned integration. Detailed counts and caveats are in documentation/recency_review.
