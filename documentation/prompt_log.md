@@ -24,3 +24,7 @@ Actions: source screening; exact supplemental matching; complete-season restrict
 User-supplied direction retained: sporting and financial business framing, position by source league central, broad club pool and low-friction work.
 Corrections recorded: removed future-inferred destination and unverified role from predictors; stopped interpreting valuation as profit; retained negative linear valuations and out-of-range probabilities; no automatic outlier deletion. Supplement match initially had text/numeric club IDs and was repaired with explicit numeric coercion and ambiguous-key exclusion.
 Earlier record did not document true contemporaneous expectations; current rationale is labeled retrospective. No completed student reflection or recording is invented.
+
+## December 14 2026 guided user decisions
+
+Retrospective summary of the visible review conversation: user chose recruitment value plus source-league/position scouting, a broad sporting-director audience, separate/joint outcomes with contextual weights reserved for the prescriptive proposal, both financial comparisons, all observed league-position cells with small-sample cautions, fee bands D with quartiles and exact-fee plots, and approach B for missing prior coverage. Exact latest user prompt: "good", accepting the preceding B recommendation. Actions: implemented supplementary coverage/outcome checks without changing the primary cohort/models. No claim that these decisions preceded the original analysis.

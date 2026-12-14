@@ -1,0 +1,25 @@
+# User decision review — December 14, 2026
+
+These are decisions made during review of an existing analysis draft. They are not claimed as decisions made before the original analysis.
+
+| Decision | User-approved choice | Implementation status |
+|---|---|---|
+| Business framing | Recruitment value + source league by position scouting | Agreed; report wording integration pending |
+| Audience | Sporting directors across club contexts and spending levels | Agreed; fee is not club wealth |
+| Descriptive | Separate contribution and valuation outcomes, plus joint outcome | Existing analysis; wording integration pending |
+| Predictive | Later valuation and first-year substantial contribution; full-sample OLS/LPM | Existing models retained |
+| Prescriptive | Club-specific weighted outcomes under budget and positional constraints | Proposal only; no new score claimed |
+| Financial comparisons | Both growth relative to signing valuation and later valuation relative to acquisition fee | Approved; full report integration pending; neither is profit |
+| League-position sample display | All observed cells, with counts and uncertainty/small-sample warnings | Approved; older report currently displays minimum 20; revision pending |
+| Spending | D bands, quartiles, exact fees | Band counts verified; draft report integration pending |
+| D boundaries EURm | [0,5), [5,10), [10,15), [15,25), [25,40), [40,60), [60,infinity) | Current paid-fee sample minimum EUR0.1m; seven counts 383,288,167,229,127,50,38 |
+| Missing prior records | Option B: preserve core sample/models; supplementary comparisons of excluded signings | Completed by script 14; report integration pending |
+| Recording | Professor waived recording requirement in supplied December 9 announcement | Old recording requirements must be removed during document revision |
+
+## Review implications
+The supplementary selection audit compares prior-available and prior-missing groups at the 1967-row stage. It does not claim to correct missingness or turn unknown prior minutes into zero. Outcome denominators differ and are given in selection_review.json. Broad scouting recommendations must acknowledge different coverage across markets and younger/lower-fee recruitment profiles.
+
+The original main models still contain all 1282 rows of their processed cohort. No models were silently refitted or predictors changed in this review. Expected patterns were not recorded prospectively by the user; any retrospective rationale must remain labeled as such.
+
+## Remaining review
+Source terms and public linkage identifiers; other eligibility rules; user predictor reasoning; guided numeric verification; user-written findings and final reflection; consolidate all approved changes in report, HTML, slides and workbook; compile final Overleaf; publish and test final repository/Pages. No public publication or email has occurred.
