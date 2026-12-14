@@ -1,0 +1,47 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:       sporting_success   R-squared:                       0.124
+Model:                            OLS   Adj. R-squared:                  0.112
+Method:                 Least Squares   F-statistic:                     15.90
+Date:                Tue, 15 Dec 2026   Prob (F-statistic):           2.86e-55
+Time:                        01:15:28   Log-Likelihood:                -1170.4
+No. Observations:                1774   AIC:                             2389.
+Df Residuals:                    1750   BIC:                             2520.
+Df Model:                          23                                         
+Covariance Type:              cluster                                         
+=========================================================================================================
+                                            coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------
+Intercept                                -0.4258      0.100     -4.244      0.000      -0.622      -0.229
+C(source_model)[T.DK1]                   -0.1686      0.083     -2.032      0.042      -0.331      -0.006
+C(source_model)[T.ES1]                   -0.0189      0.063     -0.302      0.762      -0.142       0.104
+C(source_model)[T.FR1]                   -0.0085      0.060     -0.142      0.887      -0.126       0.109
+C(source_model)[T.GB1]                    0.0312      0.062      0.507      0.612      -0.089       0.152
+C(source_model)[T.IT1]                   -0.0786      0.059     -1.338      0.181      -0.194       0.037
+C(source_model)[T.L1]                     0.0068      0.062      0.110      0.913      -0.114       0.127
+C(source_model)[T.NL1]                   -0.0985      0.068     -1.451      0.147      -0.232       0.035
+C(source_model)[T.OTHER]                 -0.1081      0.075     -1.435      0.151      -0.256       0.040
+C(source_model)[T.PO1]                   -0.0642      0.072     -0.891      0.373      -0.206       0.077
+C(source_model)[T.UNOBSERVED]             0.0362      0.072      0.504      0.615      -0.105       0.177
+C(buyer_prior_strength)[T.Low]            0.2406      0.031      7.696      0.000       0.179       0.302
+C(buyer_prior_strength)[T.Middle]         0.1736      0.029      6.041      0.000       0.117       0.230
+C(buyer_prior_strength)[T.Unobserved]     0.2777      0.048      5.767      0.000       0.183       0.372
+C(signing_season)[T.2016]                -0.1108      0.052     -2.140      0.032      -0.212      -0.009
+C(signing_season)[T.2017]                -0.0699      0.049     -1.413      0.158      -0.167       0.027
+C(signing_season)[T.2018]                -0.0743      0.051     -1.465      0.143      -0.174       0.025
+C(signing_season)[T.2019]                -0.0581      0.048     -1.204      0.229      -0.153       0.036
+C(signing_season)[T.2020]                -0.0863      0.053     -1.631      0.103      -0.190       0.017
+C(signing_season)[T.2021]                -0.0526      0.050     -1.053      0.293      -0.151       0.045
+C(signing_season)[T.2022]                -0.1786      0.049     -3.680      0.000      -0.274      -0.083
+fee_m                                     0.0047      0.001      6.814      0.000       0.003       0.006
+age                                       0.0262      0.004      7.251      0.000       0.019       0.033
+prior_minutes_k                           0.0936      0.014      6.884      0.000       0.067       0.120
+==============================================================================
+Omnibus:                     9964.660   Durbin-Watson:                   1.984
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              181.818
+Skew:                          -0.025   Prob(JB):                     3.30e-40
+Kurtosis:                       1.432   Cond. No.                         471.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (CRV1)

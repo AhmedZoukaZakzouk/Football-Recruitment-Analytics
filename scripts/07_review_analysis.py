@@ -1,13 +1,14 @@
 from pathlib import Path
-import json
+import json,os
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-R=Path(__file__).resolve().parents[1];O=R/'output/review';F=O/'figures';F.mkdir(exist_ok=True)
-d=pd.read_csv(R/'data/processed/review_recruitment.csv')
+R=Path(__file__).resolve().parents[1];O=R/os.environ.get('FOOTBALL_ANALYSIS_OUTPUT','output/review');F=O/'figures';F.mkdir(parents=True,exist_ok=True)
+d=pd.read_csv(R/os.environ.get('FOOTBALL_ANALYSIS_DATA','data/processed/review_recruitment.csv'))
+expanded=os.environ.get('FOOTBALL_EXTENDED_REVIEW')=='1'
 labels={'GB1':'England','ES1':'Spain','L1':'Germany','IT1':'Italy','FR1':'France','NL1':'Netherlands','BE1':'Belgium','PO1':'Portugal','DK1':'Denmark','TR1':'Turkey','RU1':'Russia','GR1':'Greece','SC1':'Scotland','UKR1':'Ukraine','UNOBSERVED':'Origin unobserved'}
 d['source_label']=d.source_league.map(labels).fillna(d.source_league);d['fee_m']=d.acquisition_fee_eur/1e6;d['future_value_m']=d.future_value_eur/1e6;d['prior_minutes_k']=d.prior_minutes/1000;d['value_change_m']=d.valuation_change_eur/1e6
 for a,col in [(d.age,'age_band')]:d[col]=pd.cut(a,bins=[17.999,21.999,25.999,29.999,35.001],labels=['18–21','22–25','26–29','30–35'])
@@ -88,19 +89,21 @@ def finish(name,title,caption):
  plt.suptitle(title,fontsize=12,y=1.01);plt.figtext(.01,-.03,caption,ha='left',fontsize=8);plt.tight_layout()
  for ext in ['png','pdf']:plt.savefig(F/f'{name}.{ext}',bbox_inches='tight')
  plt.close();figures.append({'id':name,'title':title,'caption':caption})
-source=f'Source: Transfermarkt via Cariboo and d2ski; own calculations. n={len(d):,} signings.'
+source=f'Source: Transfermarkt via Cariboo, d2ski'+(' and eordo' if expanded else '')+f'; own calculations. n={len(d):,} signings.'
 plt.figure(figsize=(6.5,3.8));hist,bins,_=plt.hist(d.fee_m,bins=24,color=BLUE);plt.xlabel('Recorded acquisition fee (EUR million)');plt.ylabel('Signings');finish('01_fee_distribution','Most signings cost less than the highest-fee outliers',source)
 plt.figure(figsize=(6.5,3.8));plt.scatter(d.fee_m,d.future_value_m,s=10,alpha=.3,color=BLUE);plt.xlabel('Recorded acquisition fee (EUR million)');plt.ylabel('Three-year market valuation (EUR million)');finish('02_fee_value',f'Fee and later valuation correlate at {corr.loc["fee_m","future_value_m"]:.2f}',source)
 plt.figure(figsize=(6.5,3.8));ps=position.position_group.tolist();plt.boxplot([d.loc[d.position_group.eq(p),'first_year_minutes_share'] for p in ps],tick_labels=[p.replace(' ','\n') for p in ps],showfliers=False);plt.ylabel('First-year share of league minutes');finish('03_role_minutes','Playing contribution varies within every role',source+' Outliers omitted only from boxplot display.')
 fig,ax=plt.subplots(figsize=(6.5,3.8));x=np.arange(len(position));ax.bar(x,position.success_rate*100,color=GREEN);ax.errorbar(x,position.success_rate*100,yerr=[(position.success_rate-position.ci_low)*100,(position.ci_high-position.success_rate)*100],fmt='none',color='black',capsize=3);ax.set_xticks(x,[p.replace(' ','\n') for p in ps]);ax.set_ylim(0,100);ax.set_ylabel('Sporting success (%)')
 for i,r in position.iterrows():ax.text(i,max(r.ci_high*100+2,5),f'n={r.n}',ha='center',fontsize=7)
 finish('04_role_success','Role differences come with substantial uncertainty',source+' 95% player-cluster bootstrap intervals; 400 replicates.')
-shown=grp.loc[(grp.n>=20)&grp.source_label.ne('Origin unobserved')];heat=shown.pivot(index='source_label',columns='position_group',values='success_rate');hcount=shown.pivot(index='source_label',columns='position_group',values='n')
-fig,ax=plt.subplots(figsize=(6.5,4.2));im=ax.imshow(heat.to_numpy()*100,vmin=0,vmax=100,cmap='YlGnBu',aspect='auto');ax.set_xticks(range(len(heat.columns)),[s.replace(' ','\n') for s in heat.columns]);ax.set_yticks(range(len(heat.index)),heat.index)
+shown=grp.copy() if expanded else grp.loc[(grp.n>=20)&grp.source_label.ne('Origin unobserved')];heat=shown.pivot(index='source_label',columns='position_group',values='success_rate');hcount=shown.pivot(index='source_label',columns='position_group',values='n')
+fig,ax=plt.subplots(figsize=((9,max(4.2,len(heat)*.38)) if expanded else (6.5,4.2)));im=ax.imshow(heat.to_numpy()*100,vmin=0,vmax=100,cmap='YlGnBu',aspect='auto');ax.set_xticks(range(len(heat.columns)),[s.replace(' ','\n') for s in heat.columns]);ax.set_yticks(range(len(heat.index)),heat.index)
+if expanded:ax.tick_params(axis='x',labelsize=9,rotation=25)
+
 for i in range(len(heat)):
  for j in range(len(heat.columns)):
-  if pd.notna(heat.iloc[i,j]):ax.text(j,i,f'{heat.iloc[i,j]:.0%}\nn={hcount.iloc[i,j]:.0f}',ha='center',va='center',fontsize=7,color='white' if heat.iloc[i,j]>.6 else 'black')
-fig.colorbar(im,ax=ax,label='Sporting success (%)');finish('05_league_role','Only well-populated league-role cells are displayed',source+' Minimum cell n=20; blank cells are suppressed, not zero.')
+  if pd.notna(heat.iloc[i,j]):ax.text(j,i,f'{heat.iloc[i,j]:.0%}\nn={hcount.iloc[i,j]:.0f}'+('*' if expanded and hcount.iloc[i,j]<30 else ''),ha='center',va='center',fontsize=7,color='white' if heat.iloc[i,j]>.6 else 'black')
+fig.colorbar(im,ax=ax,label='Sporting success (%)');finish('05_league_role','All observed league-role groups; small samples flagged' if expanded else 'Only well-populated league-role cells are displayed',source+(' * n<30; blank = no observed signings, not zero success. See uncertainty table; small groups are not reliable rankings.' if expanded else ' Minimum cell n=20; blank cells are suppressed, not zero.'))
 fig,ax=plt.subplots(figsize=(6.5,4.4));im=ax.imshow(corr,vmin=-1,vmax=1,cmap='RdBu_r');nl=['Fee','Age','Prior minutes','Future value','Sporting success'];ax.set_xticks(range(5),nl,rotation=35,ha='right');ax.set_yticks(range(5),nl)
 for i in range(5):
  for j in range(5):ax.text(j,i,f'{corr.iloc[i,j]:.2f}',ha='center',va='center',color='white' if abs(corr.iloc[i,j])>.6 else 'black')
@@ -117,9 +120,9 @@ cov=pd.read_csv(O/'coverage_by_source_league.csv');cov['label']=cov.source_leagu
 fig,ax=plt.subplots(figsize=(6.5,3.8));ax.barh(cov.label[::-1],cov.prior_coverage_rate[::-1]*100,color=BLUE);ax.set_xlim(0,105);ax.set_xlabel('Eligible signings with prior appearance coverage (%)')
 for i,r in enumerate(cov.iloc[::-1].itertuples()):ax.text(r.prior_coverage_rate*100+1,i,f'n={r.eligible}',fontsize=7,va='center')
 finish('11_coverage','Prior appearance coverage varies across source markets',f'Source: own inclusion audit before prior-appearance filter. n={len(base) if "base" in globals() else int(cov.eligible.sum())} shown eligible signings; top ten origin groups.')
-plt.figure(figsize=(6.5,3.8));res_bins,res_edges,_=plt.hist(res.observed_fee_surplus_eur/1e6,bins=18,color=BLUE);plt.axvline(0,color=AMBER,ls='--');plt.xlabel('Known sale fee minus recorded acquisition fee (EUR million)');plt.ylabel('Selected completed first departures');finish('12_observed_surplus','Observed sale surplus covers a selective minority',f'Source: corroborated non-loan first departures, n={len(res)}. Excludes wages and other costs; not total profit.')
+plt.figure(figsize=(6.5,3.8));res_bins,res_edges,_=plt.hist(res.observed_fee_surplus_eur/1e6,bins=18,color=BLUE);plt.axvline(0,color=AMBER,ls='--');plt.xlabel('Known sale fee minus recorded acquisition fee (EUR million)');plt.ylabel('Selected completed first departures');finish('12_observed_surplus','Observed sale surplus covers a selective minority',f'Source: corroborated non-loan first departures, n={len(res)}. '+('Historical 2015/16–2020/21 cohort only. ' if expanded else '')+'Excludes wages and other costs; not total profit.')
 eligiblecells=shown.copy();eligiblecells['interval_width_pp']=eligiblecells.ci_width*100
-result={'date':'2026-12-07','n':len(d),'unique_players':int(d.player_id.nunique()),'yes_count':int(d.sporting_success.sum()),'yes_rate':float(d.sporting_success.mean()),'median_fee_m':float(d.fee_m.median()),'median_future_value_m':float(d.future_value_m.median()),'median_value_change_m':float(d.value_change_m.median()),'value_change_n':int(d.value_change_m.notna().sum()),'combined_n':int(d.combined_success.notna().sum()),'combined_rate':float(d.combined_success.mean()),'models':metrics,'formula':formula,'model_design':'Recruitment-time fee, age, prior minutes, source league, buyer prior strength, signing season. Position intentionally excluded because historical tactical validity is not established.','categorical_baselines':{'source_model':sorted(d.source_model.unique())[0],'buyer_prior_strength':sorted(d.buyer_prior_strength.unique())[0],'signing_season':int(d.signing_season.min())},'scenarios':sc.to_dict('records'),'sensitivity':sensitive,'age_summary':age.to_dict('records'),'resale':resale,'displayed_league_position_cells':len(shown),'median_displayed_ci_width_pp':float(eligiblecells.interval_width_pp.median()),'bootstrap_replicates':reps,'seed':20261207,'figures':figures}
+result={'date':os.environ.get('FOOTBALL_ANALYSIS_DATE','2026-12-07'),'n':len(d),'unique_players':int(d.player_id.nunique()),'yes_count':int(d.sporting_success.sum()),'yes_rate':float(d.sporting_success.mean()),'median_fee_m':float(d.fee_m.median()),'median_future_value_m':float(d.future_value_m.median()),'median_value_change_m':float(d.value_change_m.median()),'value_change_n':int(d.value_change_m.notna().sum()),'combined_n':int(d.combined_success.notna().sum()),'combined_rate':float(d.combined_success.mean()),'models':metrics,'formula':formula,'model_design':'Recruitment-time fee, age, prior minutes, source league, buyer prior strength, signing season. Position intentionally excluded because historical tactical validity is not established.','categorical_baselines':{'source_model':sorted(d.source_model.unique())[0],'buyer_prior_strength':sorted(d.buyer_prior_strength.unique())[0],'signing_season':int(d.signing_season.min())},'scenarios':sc.to_dict('records'),'sensitivity':sensitive,'age_summary':age.to_dict('records'),'resale':resale,'displayed_league_position_cells':len(shown),'median_displayed_ci_width_pp':float(eligiblecells.interval_width_pp.median()),'bootstrap_replicates':reps,'seed':20261207,'figures':figures}
 (O/'summary.json').write_text(json.dumps(result,indent=2));d.to_csv(O/'analysis_rows.csv',index=False)
 # Script-supplied chart data; embed no source person or club IDs in the public-facing page.
 public=['observation_id','age','fee_m','future_value_m','value_change_m','position_group','source_label','destination_league','signing_season','first_year_minutes_share','sporting_success','combined_success','predicted_future_value_m','predicted_sporting_success','observed_fee_surplus_eur']

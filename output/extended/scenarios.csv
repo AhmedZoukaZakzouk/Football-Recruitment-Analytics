@@ -1,0 +1,4 @@
+case,fee_m,age,prior_minutes_k,source_model,buyer_prior_strength,signing_season,predicted_future_value_m,predicted_sporting_success,outside_numeric_ranges
+Development candidate,5.0,20.0,1.5,FR1,High,2019,17.515917900928304,0.19578359054614936,False
+Established starter,15.0,25.0,2.5,FR1,High,2019,18.808957182137657,0.4670866637704987,False
+Experienced contributor,10.0,29.0,3.0,FR1,High,2019,11.277279362366038,0.5955364026264451,False

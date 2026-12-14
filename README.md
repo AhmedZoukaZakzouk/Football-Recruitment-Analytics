@@ -1,3 +1,6 @@
+<!-- DEC14_ANALYSIS_STATUS -->
+**December 14 analytical update:** the latest version contains **1774 signings and 1338 players**, including 2021/22 and 2022/23 observations. See `output/extended/REVIEW_UPDATE.md`, `output/extended/validation.json` and `documentation/user_decisions_20261214.md`. Run `python scripts/run_extended.py` after the original pipeline to rebuild it. **Existing PDF, HTML, slides, workbook and Overleaf ZIP are older drafts pending consolidation.** A strict correlation-screen concern is explicitly recorded for review.
+
 # Football recruitment and financial value
 
 Review draft updated December 7, 2026. Current analysis: **1,282 corroborated paid non-loan signings, 1,009 players**, six complete seasons 2015/16–2020/21. The business objective balances immediate sporting contribution and financial upside. Three-year estimated value is not revenue or profit. The secondary fee-surplus analysis covers only 202 selected known-fee permanent first departures.

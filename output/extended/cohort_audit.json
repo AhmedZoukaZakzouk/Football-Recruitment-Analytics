@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-14",
+  "old_n": 1282,
+  "added_n": 492,
+  "n": 1774,
+  "unique_players": 1338,
+  "latest_eligible_signing": "2023-06-12",
+  "actual_latest_signing": "2023-01-31",
+  "raw_valuation_max": "2026-06-12",
+  "original_2020_cohort_n": 202,
+  "eordo_eligible_2020_n": 172,
+  "overlap_n": 171,
+  "original_2020_not_corroborated_by_new_match": 31,
+  "common_source_check_n": 663,
+  "new_fees_disagree_gt1": 7,
+  "retained_old_snapshot_sha256": "4228208a9a338754e81354ead73e5189df173bf283c51da12d733395ba11b6d2",
+  "old_model_rows_unchanged": true,
+  "exit_supplement_scope": "Known first-exit fee surplus remains assessed only within original 1282-row cohort. Added 492 are not treated as no departure or failure."
+}

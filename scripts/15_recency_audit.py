@@ -5,9 +5,13 @@ import duckdb
 R=Path(__file__).resolve().parents[1];O=R/'documentation/recency_review';raw=R/'data/raw/eordo_recency';raw.mkdir(exist_ok=True)
 repo='eordo/transfermarkt-data';commit='a4541cc607575c9c4b82103cbd742147b5d52538'
 paths=[f'{l}/{y}.csv' for l in ['premier_league','laliga','bundesliga','serie_a','ligue_1'] for y in [2020,2021,2022,2023]]
+known_manifest=O/'source_manifest.json'
+expected_sources={x['path']:x['sha256'] for x in json.loads(known_manifest.read_text())['files']} if known_manifest.exists() else {}
 def fetch(path):
  url=f'https://raw.githubusercontent.com/{repo}/{commit}/{path}';p=raw/path;p.parent.mkdir(exist_ok=True)
  if not p.exists():p.write_bytes(urllib.request.urlopen(url,timeout=60).read())
+ actual=hashlib.sha256(p.read_bytes()).hexdigest()
+ if path in expected_sources:assert actual==expected_sources[path],'Pinned supplemental bytes changed; review before continuing.'
  return {'path':path,'url':url,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size}
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:files=list(pool.map(fetch,paths))
 (O/'source_manifest.json').write_text(json.dumps({'retrieved':'2026-12-14','commit':commit,'files':files,'status':'Candidate source, not yet adopted; no explicit license verified; names kept only in raw/memory matching.'},indent=2))

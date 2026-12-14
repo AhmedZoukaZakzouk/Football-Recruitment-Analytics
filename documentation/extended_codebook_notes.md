@@ -1,0 +1,5 @@
+# Extended codebook notes
+
+All 35 original processed definitions remain in review_codebook.md. Two audit-only fields are added: historical_observation_id links original observations to their former sequential IDs (missing for additions), and transfer_type_source identifies the historical d2ski or pinned eordo corroboration source. Neither is a predictor. Signing seasons now include 2021/22–2022/23; the three-year anniversary must have elapsed by June 12, 2026. The actual latest retained transfer is January 31, 2023. New resale fields are unassessed/missing, not zero.
+
+Derived price_comparison_m is future valuation EURm minus acquisition fee EURm; it is separate from value_change_m, which subtracts signing valuation. Fee_band uses D's seven left-closed intervals; quartiles use observed overall thresholds with equal-fee ties kept together. Bootstrap interval warning fields identify small groups, fewer than two unique players, all-identical outcomes and degenerate intervals; they are diagnostics, not proof that omitted uncertainty is zero.

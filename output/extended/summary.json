@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-14",
+  "n": 1774,
+  "unique_players": 1338,
+  "yes_count": 884,
+  "yes_rate": 0.4983089064261556,
+  "median_fee_m": 9.0,
+  "median_future_value_m": 8.0,
+  "median_value_change_m": 0.0,
+  "value_change_n": 1773,
+  "combined_n": 1773,
+  "combined_rate": 0.2820078962210942,
+  "models": {
+    "future_value_m": {
+      "n": 1774,
+      "r_squared": 0.4868847428714571,
+      "rmse": 13.586050277094277,
+      "mean_prediction": 15.190163472378664,
+      "mean_actual": 15.190163472378805,
+      "prediction_min": -12.639393843878594,
+      "prediction_max": 142.35498581848265,
+      "above_cooks_4_over_n": 83,
+      "high_leverage_2p_over_n": 54,
+      "negative_numeric_predictions": 109
+    },
+    "sporting_success": {
+      "n": 1774,
+      "r_squared": 0.12371164533431556,
+      "rmse": 0.4680486968886855,
+      "mean_prediction": 0.49830890642615344,
+      "mean_actual": 0.4983089064261556,
+      "prediction_min": -0.10131396894790112,
+      "prediction_max": 1.4355869062197453,
+      "above_cooks_4_over_n": 17,
+      "high_leverage_2p_over_n": 54,
+      "negative_numeric_predictions": null,
+      "confusion_matrix": [
+        [
+          561,
+          329
+        ],
+        [
+          305,
+          579
+        ]
+      ],
+      "accuracy": 0.6426155580608793,
+      "majority_baseline": 0.5016910935738443,
+      "outside_count": 10,
+      "outside_share": 0.005636978579481398,
+      "brier": 0.2190695826591966
+    }
+  },
+  "formula": "fee_m + age + prior_minutes_k + C(source_model) + C(buyer_prior_strength) + C(signing_season)",
+  "model_design": "Recruitment-time fee, age, prior minutes, source league, buyer prior strength, signing season. Position intentionally excluded because historical tactical validity is not established.",
+  "categorical_baselines": {
+    "source_model": "BE1",
+    "buyer_prior_strength": "High",
+    "signing_season": 2015
+  },
+  "scenarios": [
+    {
+      "case": "Development candidate",
+      "fee_m": 5.0,
+      "age": 20.0,
+      "prior_minutes_k": 1.5,
+      "source_model": "FR1",
+      "buyer_prior_strength": "High",
+      "signing_season": 2019,
+      "predicted_future_value_m": 17.515917900928304,
+      "predicted_sporting_success": 0.19578359054614936,
+      "outside_numeric_ranges": false
+    },
+    {
+      "case": "Established starter",
+      "fee_m": 15.0,
+      "age": 25.0,
+      "prior_minutes_k": 2.5,
+      "source_model": "FR1",
+      "buyer_prior_strength": "High",
+      "signing_season": 2019,
+      "predicted_future_value_m": 18.808957182137657,
+      "predicted_sporting_success": 0.4670866637704987,
+      "outside_numeric_ranges": false
+    },
+    {
+      "case": "Experienced contributor",
+      "fee_m": 10.0,
+      "age": 29.0,
+      "prior_minutes_k": 3.0,
+      "source_model": "FR1",
+      "buyer_prior_strength": "High",
+      "signing_season": 2019,
+      "predicted_future_value_m": 11.277279362366038,
+      "predicted_sporting_success": 0.5955364026264451,
+      "outside_numeric_ranges": false
+    }
+  ],
+  "sensitivity": [
+    {
+      "sample": "All refined rows",
+      "n": 1774,
+      "sporting_success_rate": 0.4983089064261556,
+      "median_value_change_m": 0.0
+    },
+    {
+      "sample": "Fee sources agree within EUR1",
+      "n": 1665,
+      "sporting_success_rate": 0.4954954954954955,
+      "median_value_change_m": 0.0
+    },
+    {
+      "sample": "Source league observed",
+      "n": 1676,
+      "sporting_success_rate": 0.4988066825775656,
+      "median_value_change_m": 0.0
+    },
+    {
+      "sample": "At most EUR20m fee",
+      "n": 1388,
+      "sporting_success_rate": 0.47910662824207495,
+      "median_value_change_m": 0.0
+    },
+    {
+      "sample": "Minutes threshold 35%",
+      "n": 1774,
+      "sporting_success_rate": 0.6488162344983089,
+      "median_value_change_m": 0.0
+    },
+    {
+      "sample": "Minutes threshold 50%",
+      "n": 1774,
+      "sporting_success_rate": 0.4983089064261556,
+      "median_value_change_m": 0.0
+    },
+    {
+      "sample": "Minutes threshold 65%",
+      "n": 1774,
+      "sporting_success_rate": 0.3173618940248027,
+      "median_value_change_m": 0.0
+    }
+  ],
+  "age_summary": [
+    {
+      "age_band": "18\u201321",
+      "n": 374,
+      "value_n": 373,
+      "median_value_change_m": 4.0,
+      "success_rate": 0.32887700534759357,
+      "combined_rate": 0.2761394101876676
+    },
+    {
+      "age_band": "22\u201325",
+      "n": 860,
+      "value_n": 860,
+      "median_value_change_m": 0.8,
+      "success_rate": 0.5174418604651163,
+      "combined_rate": 0.3558139534883721
+    },
+    {
+      "age_band": "26\u201329",
+      "n": 425,
+      "value_n": 425,
+      "median_value_change_m": -2.5,
+      "success_rate": 0.548235294117647,
+      "combined_rate": 0.20470588235294118
+    },
+    {
+      "age_band": "30\u201335",
+      "n": 115,
+      "value_n": 115,
+      "median_value_change_m": -4.1,
+      "success_rate": 0.7217391304347827,
+      "combined_rate": 0.034782608695652174
+    }
+  ],
+  "resale": {
+    "n": 202,
+    "positive_count": 116,
+    "positive_rate": 0.5742574257425742,
+    "median_surplus_m": 2.5,
+    "mean_surplus_m": 6.730346534653465,
+    "sample_rule": "Corroborated permanent first departure within three years with known fee; selective, not all signings",
+    "scope": "Original 1282-row cohort only; exits for 492 additions not assessed."
+  },
+  "displayed_league_position_cells": 106,
+  "median_displayed_ci_width_pp": 44.505835667600365,
+  "bootstrap_replicates": 400,
+  "seed": 20261207,
+  "figures": [
+    {
+      "id": "01_fee_distribution",
+      "title": "Most signings cost less than the highest-fee outliers",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings."
+    },
+    {
+      "id": "02_fee_value",
+      "title": "Fee and later valuation correlate at 0.64",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings."
+    },
+    {
+      "id": "03_role_minutes",
+      "title": "Playing contribution varies within every role",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings. Outliers omitted only from boxplot display."
+    },
+    {
+      "id": "04_role_success",
+      "title": "Role differences come with substantial uncertainty",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings. 95% player-cluster bootstrap intervals; 400 replicates."
+    },
+    {
+      "id": "05_league_role",
+      "title": "All observed league-role groups; small samples flagged",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings. * n<30; blank = no observed signings, not zero success. See uncertainty table; small groups are not reliable rankings."
+    },
+    {
+      "id": "06_correlation",
+      "title": "The targets relate differently to price and age",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings. Correlations do not establish causal effects."
+    },
+    {
+      "id": "07_age_tradeoff",
+      "title": "Age reveals a sporting and valuation trade-off",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings. Valuation change uses signing valuation, not fee or profit."
+    },
+    {
+      "id": "08_model_fit",
+      "title": "The valuation model leaves sizable individual errors",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings. In-sample fitted versus observed values; dashed line is equality."
+    },
+    {
+      "id": "09_residuals",
+      "title": "Large errors remain across the fitted-value range",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings. No influential observations removed."
+    },
+    {
+      "id": "10_lpm_probabilities",
+      "title": "The sporting model does not cleanly separate outcomes",
+      "caption": "Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings. Probabilities outside 0\u20131 remain visible; threshold=0.5."
+    },
+    {
+      "id": "11_coverage",
+      "title": "Prior appearance coverage varies across source markets",
+      "caption": "Source: own inclusion audit before prior-appearance filter. n=2551 shown eligible signings; top ten origin groups."
+    },
+    {
+      "id": "12_observed_surplus",
+      "title": "Observed sale surplus covers a selective minority",
+      "caption": "Source: corroborated non-loan first departures, n=202. Historical 2015/16\u20132020/21 cohort only. Excludes wages and other costs; not total profit."
+    }
+  ]
+}

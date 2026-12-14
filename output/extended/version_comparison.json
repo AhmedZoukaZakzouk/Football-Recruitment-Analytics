@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-14",
+  "historical": {
+    "n": 1282,
+    "unique_players": 1009,
+    "yes_rate": 0.5062402496099844,
+    "median_value_change_m": 0.3,
+    "combined_rate": 0.30288836846213896,
+    "models": {
+      "future_value_m": {
+        "n": 1282,
+        "r_squared": 0.4902697280372824,
+        "rmse": 13.412338966440768,
+        "mean_prediction": 15.46930577223095,
+        "mean_actual": 15.469305772230891,
+        "prediction_min": -10.699326847820224,
+        "prediction_max": 140.3496745021141,
+        "above_cooks_4_over_n": 63,
+        "high_leverage_2p_over_n": 41,
+        "negative_numeric_predictions": 65
+      },
+      "sporting_success": {
+        "n": 1282,
+        "r_squared": 0.13289713702093375,
+        "rmse": 0.4655555285238642,
+        "mean_prediction": 0.506240249609986,
+        "mean_actual": 0.5062402496099844,
+        "prediction_min": -0.08954179394869755,
+        "prediction_max": 1.3554654572090477,
+        "above_cooks_4_over_n": 19,
+        "high_leverage_2p_over_n": 41,
+        "negative_numeric_predictions": null,
+        "confusion_matrix": [
+          [
+            380,
+            253
+          ],
+          [
+            192,
+            457
+          ]
+        ],
+        "accuracy": 0.6528861154446178,
+        "majority_baseline": 0.5062402496099844,
+        "outside_count": 8,
+        "outside_share": 0.0062402496099844,
+        "brier": 0.21674195013913458
+      }
+    },
+    "age_summary": [
+      {
+        "age_band": "18\u201321",
+        "n": 281,
+        "value_n": 280,
+        "median_value_change_m": 4.0,
+        "success_rate": 0.33807829181494664,
+        "combined_rate": 0.2892857142857143
+      },
+      {
+        "age_band": "22\u201325",
+        "n": 622,
+        "value_n": 622,
+        "median_value_change_m": 1.0,
+        "success_rate": 0.5160771704180064,
+        "combined_rate": 0.3665594855305466
+      },
+      {
+        "age_band": "26\u201329",
+        "n": 311,
+        "value_n": 311,
+        "median_value_change_m": -2.0,
+        "success_rate": 0.572347266881029,
+        "combined_rate": 0.24758842443729903
+      },
+      {
+        "age_band": "30\u201335",
+        "n": 68,
+        "value_n": 68,
+        "median_value_change_m": -4.425,
+        "success_rate": 0.8088235294117647,
+        "combined_rate": 0.029411764705882353
+      }
+    ]
+  },
+  "expanded": {
+    "n": 1774,
+    "unique_players": 1338,
+    "yes_rate": 0.4983089064261556,
+    "median_value_change_m": 0.0,
+    "combined_rate": 0.2820078962210942,
+    "models": {
+      "future_value_m": {
+        "n": 1774,
+        "r_squared": 0.4868847428714571,
+        "rmse": 13.586050277094277,
+        "mean_prediction": 15.190163472378664,
+        "mean_actual": 15.190163472378805,
+        "prediction_min": -12.639393843878594,
+        "prediction_max": 142.35498581848265,
+        "above_cooks_4_over_n": 83,
+        "high_leverage_2p_over_n": 54,
+        "negative_numeric_predictions": 109
+      },
+      "sporting_success": {
+        "n": 1774,
+        "r_squared": 0.12371164533431556,
+        "rmse": 0.4680486968886855,
+        "mean_prediction": 0.49830890642615344,
+        "mean_actual": 0.4983089064261556,
+        "prediction_min": -0.10131396894790112,
+        "prediction_max": 1.4355869062197453,
+        "above_cooks_4_over_n": 17,
+        "high_leverage_2p_over_n": 54,
+        "negative_numeric_predictions": null,
+        "confusion_matrix": [
+          [
+            561,
+            329
+          ],
+          [
+            305,
+            579
+          ]
+        ],
+        "accuracy": 0.6426155580608793,
+        "majority_baseline": 0.5016910935738443,
+        "outside_count": 10,
+        "outside_share": 0.005636978579481398,
+        "brier": 0.2190695826591966
+      }
+    },
+    "age_summary": [
+      {
+        "age_band": "18\u201321",
+        "n": 374,
+        "value_n": 373,
+        "median_value_change_m": 4.0,
+        "success_rate": 0.32887700534759357,
+        "combined_rate": 0.2761394101876676
+      },
+      {
+        "age_band": "22\u201325",
+        "n": 860,
+        "value_n": 860,
+        "median_value_change_m": 0.8,
+        "success_rate": 0.5174418604651163,
+        "combined_rate": 0.3558139534883721
+      },
+      {
+        "age_band": "26\u201329",
+        "n": 425,
+        "value_n": 425,
+        "median_value_change_m": -2.5,
+        "success_rate": 0.548235294117647,
+        "combined_rate": 0.20470588235294118
+      },
+      {
+        "age_band": "30\u201335",
+        "n": 115,
+        "value_n": 115,
+        "median_value_change_m": -4.1,
+        "success_rate": 0.7217391304347827,
+        "combined_rate": 0.034782608695652174
+      }
+    ]
+  },
+  "fee_quartile_boundaries_m": [
+    3.9,
+    9.0,
+    18.15
+  ],
+  "league_position_cells": 106,
+  "small_cells_under30": 84,
+  "cells_under5": 32,
+  "uninformative_resampling_intervals": 23,
+  "common_source_check": {
+    "future_value_m": {
+      "n": 663,
+      "r_squared": 0.4974212763322753,
+      "rmse": 13.515240775172602,
+      "numeric_slopes": {
+        "fee_m": 0.6402847377634333,
+        "age": -1.3839057473011782,
+        "prior_minutes_k": 1.9213494150852717
+      }
+    },
+    "sporting_success": {
+      "n": 663,
+      "r_squared": 0.10953618596215187,
+      "rmse": 0.47153795816700805,
+      "numeric_slopes": {
+        "fee_m": 0.004326287414386792,
+        "age": 0.025095375029999895,
+        "prior_minutes_k": 0.10864829763735534
+      }
+    }
+  },
+  "caveats": [
+    "Full-sample fit measures are not future validation.",
+    "Newer years use a different corroboration source/match rule. Season and source are confounded; the same-source subset is a diagnostic, not a correction.",
+    "The 202 known-fee exits belong only to the original cohort; exit follow-up for the 492 additions has not been corroborated.",
+    "Report/slides/HTML still need the updated data and user-approved wording integrated."
+  ]
+}

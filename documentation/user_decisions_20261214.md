@@ -26,3 +26,6 @@ Source terms and public linkage identifiers; other eligibility rules; user predi
 
 ## Recency decision
 User questioned the 2021 cutoff and chose A (investigate newer transfer-type records to extend the main sample). Audit supports 492 candidate additions in 2021/22–2022/23 with latest fully elapsed signing date June 12, 2023 under the existing valuation snapshot. Production models/reports remain unchanged pending versioned integration. Detailed counts and caveats are in documentation/recency_review.
+
+## Implemented extension
+User said "yes, next" after the recency feasibility audit. Versioned integration now adds 492 signings, giving 1774 observations/1338 players. Both models refitted on all rows with the existing draft specification; source overlap and common-source checks saved. All observed league-position cells, D fee bands/quartiles and both financial comparisons generated. The main source/method decisions are approved as recorded; predictor reasoning and final conclusions still require user review. A strict numeric-correlation screen now fails at 0.194 versus 0.20; assignment wording is approximate and no result was altered to force a pass. Formal report/HTML/slides/workbook integration remains pending.
