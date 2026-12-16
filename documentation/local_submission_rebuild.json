@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-15",
+  "command": "python scripts/run_submission.py",
+  "elapsed_seconds": 69.7,
+  "raw_sources": "cached and checksum-verified",
+  "status": "completed",
+  "followup": "Full numeric correlation appendix and latest visual fixes checked separately. Public fresh-copy and Overleaf runs remain pending."
+}

@@ -1,0 +1,28 @@
+{
+  "status": "consolidated_review_outputs_checked",
+  "main_pdf_pages": 14,
+  "total_pdf_pages": 22,
+  "checks": {
+    "Report main length 10\u201314 pages": true,
+    "Report current sample stated": true,
+    "Report no unresolved LaTeX references": true,
+    "13 numbered report figures": true,
+    "Verified DOI references printed": true,
+    "Current codebook covers all processed fields": true,
+    "Offline report contains 13 chart counterparts": true,
+    "No stale recording requirement in HTML": true,
+    "Browser controls and mobile checked": true
+  },
+  "not_completed": [
+    "Student final review and predictor rationale",
+    "Personal postmortem ratings and six answers",
+    "Source-use and course identifier resolution",
+    "Overleaf compilation in student project",
+    "GitHub/Pages publication and public fresh-copy test"
+  ],
+  "numeric_requirement_flag": {
+    "strict_020_correlation_screen_passed": false,
+    "sporting_target_age_correlation": 0.19438736558342284,
+    "wording": "Assignment says about 0.2; maximum among current recruitment-time numeric model inputs is 0.194387. Strict threshold failure retained for review; no predictor or row selection undertaken to force a pass."
+  }
+}

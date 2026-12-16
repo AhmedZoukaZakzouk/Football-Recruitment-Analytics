@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "charts": 13,
+  "all_cells": 106,
+  "minimum30_cells": 22,
+  "initial": "1388 signings; 665 meet the sporting threshold (47.9%); median valuation change EUR0.00 million.",
+  "filtered": "42 signings; 17 meet the sporting threshold (40.5%); median valuation change EUR3.25 million.",
+  "empty": "No signings match these settings.",
+  "phone_width": 390,
+  "js_errors": [],
+  "remote_requests": []
+}

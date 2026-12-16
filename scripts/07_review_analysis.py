@@ -84,6 +84,7 @@ res=d.loc[d.observed_fee_surplus_eur.notna()];resale={'n':len(res),'positive_cou
 # One style for all figures; PNGs for slides and PDF versions for report export.
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':145,'axes.grid':False})
 BLUE='#174A6E';GREEN='#28704A';AMBER='#9A6500'
+def plotlabel(p):return p.replace(' ','\n').replace('-', '-\n') if expanded else p.replace(' ','\n')
 figures=[]
 def finish(name,title,caption):
  plt.suptitle(title,fontsize=12,y=1.01);plt.figtext(.01,-.03,caption,ha='left',fontsize=8);plt.tight_layout()
@@ -92,8 +93,8 @@ def finish(name,title,caption):
 source=f'Source: Transfermarkt via Cariboo, d2ski'+(' and eordo' if expanded else '')+f'; own calculations. n={len(d):,} signings.'
 plt.figure(figsize=(6.5,3.8));hist,bins,_=plt.hist(d.fee_m,bins=24,color=BLUE);plt.xlabel('Recorded acquisition fee (EUR million)');plt.ylabel('Signings');finish('01_fee_distribution','Most signings cost less than the highest-fee outliers',source)
 plt.figure(figsize=(6.5,3.8));plt.scatter(d.fee_m,d.future_value_m,s=10,alpha=.3,color=BLUE);plt.xlabel('Recorded acquisition fee (EUR million)');plt.ylabel('Three-year market valuation (EUR million)');finish('02_fee_value',f'Fee and later valuation correlate at {corr.loc["fee_m","future_value_m"]:.2f}',source)
-plt.figure(figsize=(6.5,3.8));ps=position.position_group.tolist();plt.boxplot([d.loc[d.position_group.eq(p),'first_year_minutes_share'] for p in ps],tick_labels=[p.replace(' ','\n') for p in ps],showfliers=False);plt.ylabel('First-year share of league minutes');finish('03_role_minutes','Playing contribution varies within every role',source+' Outliers omitted only from boxplot display.')
-fig,ax=plt.subplots(figsize=(6.5,3.8));x=np.arange(len(position));ax.bar(x,position.success_rate*100,color=GREEN);ax.errorbar(x,position.success_rate*100,yerr=[(position.success_rate-position.ci_low)*100,(position.ci_high-position.success_rate)*100],fmt='none',color='black',capsize=3);ax.set_xticks(x,[p.replace(' ','\n') for p in ps]);ax.set_ylim(0,100);ax.set_ylabel('Sporting success (%)')
+plt.figure(figsize=(6.5,3.8));ps=position.position_group.tolist();plt.boxplot([d.loc[d.position_group.eq(p),'first_year_minutes_share'] for p in ps],tick_labels=[plotlabel(p) for p in ps],showfliers=False);plt.ylabel('First-year share of league minutes');finish('03_role_minutes','Playing contribution varies within every role',source+' Outliers omitted only from boxplot display.')
+fig,ax=plt.subplots(figsize=(6.5,3.8));x=np.arange(len(position));ax.bar(x,position.success_rate*100,color=GREEN);ax.errorbar(x,position.success_rate*100,yerr=[(position.success_rate-position.ci_low)*100,(position.ci_high-position.success_rate)*100],fmt='none',color='black',capsize=3);ax.set_xticks(x,[plotlabel(p) for p in ps]);ax.set_ylim(0,100);ax.set_ylabel('Sporting success (%)')
 for i,r in position.iterrows():ax.text(i,max(r.ci_high*100+2,5),f'n={r.n}',ha='center',fontsize=7)
 finish('04_role_success','Role differences come with substantial uncertainty',source+' 95% player-cluster bootstrap intervals; 400 replicates.')
 shown=grp.copy() if expanded else grp.loc[(grp.n>=20)&grp.source_label.ne('Origin unobserved')];heat=shown.pivot(index='source_label',columns='position_group',values='success_rate');hcount=shown.pivot(index='source_label',columns='position_group',values='n')

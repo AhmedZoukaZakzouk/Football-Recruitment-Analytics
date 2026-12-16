@@ -1,29 +1,23 @@
-# Proposal and viability scorecard
+# Current proposal and viability review
 
-## Aspirational business objective
-Allocate a sporting director’s recruitment budget to maximize financial returns while maintaining sporting contribution and satisfying positional needs. Position by source league is central. Brighton, Brentford and Bournemouth motivate the question; the sample is broader.
+Descriptive: A football club's sporting director needs to understand how first-year playing contribution and estimated player-value development varied by acquisition fee, age, position and source league among 1,774 paid non-loan signings into Europe's five major leagues, with signing seasons 2015/16–2022/23 represented. Comparing the outcomes separately and how often signings achieved both substantial contribution and nonnegative valuation growth can inform recruitment spending and scouting priorities across different club contexts.
 
-## Provisional measurable statements
-Descriptive: How did first-year league-minute contribution and three-year estimated player value vary by position, origin league, age and recorded fee among positive-fee moves into the five major leagues from July 2015 to June 2022?
+Predictive: At signing, estimate the player's market valuation approximately three years later in euros and the probability of supplying at least 50% of the buying club's available league minutes for one player during the next 365 days. Inputs are recorded acquisition fee, age, prior playing minutes, source league, prior buying-club strength and signing season, restricted to information available at signing.
 
-Predictive: At recruitment, estimate three-year market valuation in euros and the probability of playing at least 50% of buying-club league minutes in the first 365 days. Use only recruitment-time variables where available; latest profile position and inferred destination context still require historical-validity checks.
+Prescriptive: Given available candidates, which combination should the sporting director sign to maximize a club-specific weighted combination of expected playing contribution and estimated player-value development, subject to a recruitment budget and positional requirements? The weights reflect competitive and financial priorities; implementation needs comparable outcome scales, validated predictions, availability, asking prices, wages and contracts.
 
-Prescriptive proposal: Select recruits to maximize expected financial upside under a fixed budget, positional needs and minimum expected sporting contribution. Translating valuation to actual returns needs additional data.
-
-One observation is a paid move, not a verified permanent acquisition. Three-year follow-up uses the most recent valuation within the previous 180 days. Actual valuation interval can be shorter by up to 180 days. This financial target is a provisional adjustment from the original trading-return statement, made to progress without inventing profit data. The original objective is retained.
-
-| Criterion | Status | Evidence or resolution |
+| Criterion | Status | Evidence / resolution |
 |---|---|---|
-| Access | Pass | Full database downloaded and readable |
-| License | Concern | Publisher advertises CC0; original collection terms remain UNVERIFIED |
-| Relevance | Concern | Sporting proxy and future value available; realized profits and transfer types absent |
-| Granularity | Pass for provisional design | Composite paid-move key unique after processing |
-| Size | Pass | 1,547 processed moves, 1,188 distinct players |
-| Variable mix | Pass | Fee, age, minutes and future value; position, source league, destination league and binary success |
-| Correlation | Pass for provisional targets | Fee/future value 0.633; age/sporting success 0.214; n=1,547 |
-| Documentation | Concern | Published schemas and transformation code retrieved; historical position and zero-fee semantics need qualification |
-| Provenance | Concern | File checksum and source commit recorded; exact retrieval time not captured; original collection terms unverified |
-| Privacy and ethics | Concern | Processed data omit names and birth dates but retain public linkage IDs; instructor’s identifier wording not resolved |
-| Prescriptive lever | Concern | Fee and positional allocation observed; wages, future asking prices and complete costs missing |
+| Access | Pass | Public snapshot and pinned CSVs downloaded/checksummed |
+| License / academic use | Concern | Primary publisher CC0; original terms and supplemental reuse need resolution |
+| Relevance | Pass for scoped measures | Contribution, estimated later value and acquisition fees; full profit intentionally not claimed |
+| Granularity | Pass | Unique signing-level observations |
+| Size | Pass | 1774 observations, 1338 players |
+| Variable mix | Pass | Numeric and categorical inputs plus binary target |
+| Correlation | Borderline review | Fee/value 0.641; age/contribution 0.194 versus course wording about 0.2 |
+| Documentation | Pass with limitations | Publisher schemas and transformation code; transfer-list role qualified |
+| Provenance | Concern | Exact files/commits/hashes documented; original collection terms still open |
+| Privacy / identifiers | Concern | No names or birth dates in processed outputs; source IDs retained privately for linkage/clustering pending course/public export review |
+| Prescriptive growth | Acceptable concern | Candidate availability, wages/contracts/full costs needed for implementation |
 
-Recommendation: continue only as a provisional prototype. Do not claim the original realized-profit design or final scorecard has passed. Resolve concerns before submission and external publication. This is not a finished revenue optimization model.
+This scorecard is not falsely marked fully passed. Read submission_readiness_20261215.md for remaining work. Earlier proposals remain in local version history.

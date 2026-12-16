@@ -4,7 +4,7 @@ Publisher: David Cariboo transfermarkt-datasets. Original football data: Transfe
 
 Download URL: https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/transfermarkt-datasets.duckdb
 
-Retrieved during this work session on 2026-11-30. Exact original retrieval time was not captured. Current provenance record time (UTC): 2026-12-07T20:20:53.966592+00:00
+Retrieved during this work session on 2026-11-30. Exact original retrieval time was not captured. Current provenance record time (UTC): 2026-12-15T23:57:07.880233+00:00
 
 SHA256: ba1eff7337b8ca78cb533df0b6eba0d6fc58218e0767460f6770e0b37f5a2113
 

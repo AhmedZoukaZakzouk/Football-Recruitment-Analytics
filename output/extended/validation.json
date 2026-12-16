@@ -31,7 +31,7 @@
     "fee_quartile_summary.csv accounting": true,
     "Page data shares current summary": true,
     "Page rows omit linkage IDs": true,
-    "Twelve prototype pairs": true,
+    "Required prototype pairs present": true,
     "Exit assessment scope explicit": true,
     "Same-source diagnostic 663 rows": true,
     "Both targets pass initial correlation screen": false,
@@ -43,5 +43,5 @@
     "sporting_target_age_correlation": 0.19438736558342284,
     "wording": "Assignment says about 0.2; maximum among current recruitment-time numeric model inputs is 0.194387. Strict threshold failure retained for review; no predictor or row selection undertaken to force a pass."
   },
-  "remaining": "Final report, HTML, slides and workbook consolidation; methodological user review; source reuse questions; Overleaf and publication. These checks do not establish future forecasting accuracy."
+  "remaining": "Final student/predictor review and personal postmortem; source-use/identifier resolution; actual Overleaf compilation; public GitHub/Pages and fresh-copy tests. Current report/HTML/workbook are consolidated review outputs."
 }

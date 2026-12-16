@@ -1,0 +1,10 @@
+\subsection{First-year contribution probability}\[\widehat{y}=-0.42584+0.00465\,Fee_m+0.02623\,Age+0.09363\,PriorMin_k+\sum_j b_jI_j.\]The LPM predicts the probability of reaching the 50\% minutes threshold. R-squared is 0.124; accuracy at a fixed 0.5 cutoff is 64.3\%, versus 50.2\% for the majority guess. A slope of 0.01 means one percentage point, holding other included predictors fixed.
+
+\begin{center}\small\begin{tabular}{lll}\toprule Actual / predicted & No & Yes\\\midrule 
+Actual no & 561 & 329\\
+Actual yes & 305 & 579\\\bottomrule\end{tabular}\end{center}\normalsize
+\begin{figure}[H]\centering\includegraphics[width=0.98\linewidth,height=2.25in,keepaspectratio]{figures/10_lpm_probabilities.png}\caption{The sporting model does not cleanly separate outcomes. Source: Transfermarkt via Cariboo, d2ski and eordo; own calculations. n=1,774 signings. Probabilities outside 0--1 remain visible; threshold=0.5.}\label{fig:10_lpm_probabilities}\end{figure}
+The valuation model yields 109 negative fitted valuations. The LPM yields 10 values outside 0--1 (0.56\%), from -0.101 to 1.436. Those values are retained and disclosed. Influential observations are flagged, not automatically removed. Clustered standard errors account for repeated players but not every form of club/market dependence.
+
+Both models are judged on their fitting rows, deliberately following the course design. The comparison does not establish performance on future transfers. Explicit equation arithmetic for three actual observations per model is retained with the output tables.
+

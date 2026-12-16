@@ -3,8 +3,8 @@
 Dep. Variable:       sporting_success   R-squared:                       0.124
 Model:                            OLS   Adj. R-squared:                  0.112
 Method:                 Least Squares   F-statistic:                     15.90
-Date:                Tue, 15 Dec 2026   Prob (F-statistic):           2.86e-55
-Time:                        01:15:28   Log-Likelihood:                -1170.4
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):           2.86e-55
+Time:                        01:57:58   Log-Likelihood:                -1170.4
 No. Observations:                1774   AIC:                             2389.
 Df Residuals:                    1750   BIC:                             2520.
 Df Model:                          23                                         

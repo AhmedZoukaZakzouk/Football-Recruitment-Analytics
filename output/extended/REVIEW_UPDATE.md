@@ -6,7 +6,7 @@ This version implements the user's approved extension beyond the old 2020/21 cut
 - Current analytical dataset: data/processed/extended_recruitment.csv.
 - Current model outputs and prototype figures: output/extended/.
 - Historical analytical checkpoint: data/processed/review_recruitment.csv and output/review/.
-- PDF report, Overleaf source ZIP, interactive HTML, workbook and slides remain the earlier drafts. Consolidation of the expanded results and approved wording is still pending. They must not be presented as updated or final.
+- As of December 15, report/current/, docs/index.html and the workbook are consolidated review outputs, including a full numeric correlation appendix. Overleaf compilation, student review and public checks remain pending. Earlier slides remain a historical draft.
 
 ## Comparison
 | Measure | Historical sample | Expanded sample |
@@ -43,4 +43,4 @@ The known-fee first-exit supplement stays limited to the original cohort. No add
 The original strict >=0.20 numeric predictor-correlation check failed for sporting success after extension. Age correlates at 0.194387 and prior minutes at 0.189960. The assignment says about 0.2. This is a borderline requirement interpretation, not a broken calculation; it is explicitly pending user review. Future valuation correlates above 0.2 but cannot be used as a recruitment-time predictor. No rows or predictors were changed to manufacture a threshold pass. See validation.json for the retained false check and other independent checks.
 
 ## Rebuild
-Run the original Python pipeline if needed, then python scripts/run_extended.py. Source CSVs are downloaded at an immutable commit and verified against stored hashes. Raw files are excluded from the project ZIP. The new report/HTML/deck files are not rebuilt by this analytical extension script yet.
+Run the original Python pipeline if needed, then python scripts/run_extended.py. Source CSVs are downloaded at an immutable commit and verified against stored hashes. Raw files are excluded from the project ZIP. Use scripts/run_submission.py for the consolidated report/HTML/workbook build. The analytical extension alone does not rebuild them. Earlier slides remain historical.

@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.72in]{geometry}\usepackage{graphicx,booktabs,float,longtable,array,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\emergencystretch=2em
+\begin{document}
+\input{sections/01}
+\newpage
+\input{sections/02}
+\newpage
+\input{sections/03}
+\newpage
+\input{sections/04}
+\newpage
+\input{sections/05}
+\newpage
+\input{sections/06}
+\newpage
+\input{sections/07}
+\newpage
+\input{sections/08}
+\newpage
+\input{sections/09}
+\newpage
+\input{sections/10}
+\newpage
+\input{sections/11}
+\newpage
+\input{sections/12}
+\newpage
+\input{sections/13}
+\newpage
+\input{sections/14}\newpage\bibliographystyle{plain}\bibliography{references}\newpage\appendix\section{Codebook}\scriptsize\begin{longtable}{p{0.29\textwidth}p{0.65\textwidth}}\toprule Variable & Definition\\\midrule\endhead observation\_id & Sequential signing observation number, used for audit rather than prediction.\\
+player\_id & Source player key used privately for joins and repeated-player clustering; omit from public page.\\
+transfer\_date & Primary signing date; retained July 1, 2015 through January 31, 2023. Fully elapsed anniversary cutoff June 12, 2023 under the current valuation snapshot.\\
+signing\_season & Start year of signing season, with July 1 as the season boundary.\\
+signing\_year & Calendar year of signing; retained for audit, not in the revised model.\\
+from\_club\_id & Source origin-club key, used privately for exact matching.\\
+to\_club\_id & Source buying-club key, used privately for exact matching.\\
+age & Days from source birth date to signing divided by 365.2425; birth date is not exported.\\
+acquisition\_fee\_eur & Primary positive recorded acquisition fee in EUR; not total acquisition cost.\\
+signing\_value\_eur & Primary estimated market valuation at signing, EUR; one missing retained.\\
+future\_value\_eur & Latest valuation within 180 days before the third signing anniversary, EUR; not revenue.\\
+followup\_date & Third calendar anniversary of signing.\\
+followup\_valuation\_date & Actual selected valuation date, no later than the follow-up date.\\
+valuation\_change\_eur & Future valuation minus signing valuation, EUR; neither transfer fee surplus nor profit.\\
+position\_group & Consolidated transfer-list role from d2ski for historical observations or eordo for newer cohorts; descriptive only. Historical tactical validity is not independently established.\\
+player\_pos & Corroborating publisher transfer-list role abbreviation; not a verified historical tactical role.\\
+source\_league & Modal origin-club domestic competition during 365 days before signing; UNOBSERVED for missing match coverage.\\
+destination\_league & Supplemental signing-season destination league; only the five major domestic leagues retained.\\
+prior\_minutes & Recorded domestic league minutes during 365 days before signing; rows with missing coverage excluded.\\
+prior\_goals & Recorded domestic league goals during the 365-day prior window.\\
+prior\_assists & Recorded domestic league assists during the 365-day prior window.\\
+prior\_appearances & Number of recorded player appearance rows in the domestic league during the prior window.\\
+post\_minutes & Recorded minutes for the buying club in its domestic league during the first 365 days.\\
+club\_matches & Buying-club fixtures recorded in its selected domestic league during first 365 days.\\
+first\_year\_minutes\_share & post\_minutes divided by (90 times club\_matches); share of available minutes for one player, not total team player-minutes.\\
+sporting\_success & 1 if first\_year\_minutes\_share is at least 0.50, otherwise 0.\\
+buyer\_prior\_matches & Number of recorded buying-club domestic league games in 365 days strictly before signing.\\
+buyer\_prior\_ppg & Buying-club points per covered prior match if at least 20 matches observed; otherwise missing.\\
+buyer\_prior\_strength & High if prior PPG at least 1.75; Low if below 1.25; Middle otherwise; Unobserved if fewer than 20 prior games.\\
+post\_match\_appearance\_coverage & Fraction of observed buying-club league fixtures with at least 11 player appearance records; require at least 0.95.\\
+fee\_difference\_eur & Primary acquisition fee minus the relevant corroborating publisher fee, EUR; missing if supplemental amount absent.\\
+resale\_status & First-departure assessment in historical cohort only. Newer cohorts explicitly unassessed, not no-departure cases.\\
+resale\_fee\_eur & Known corroborated permanent first-departure fee, EUR, historical subset only. Other and newer cases remain missing.\\
+observed\_fee\_surplus\_eur & Exit fee minus acquisition fee, EUR, 202 historical cases only; selected and excludes other costs.\\
+first\_departure\_date & First recorded departure date within follow-up window if any.\\
+historical\_observation\_id & Original observation key for historical rows; missing for new additions. Audit only.\\
+transfer\_type\_source & Corroborating publisher release for this signing. Audit only, not a predictor.\\\bottomrule\end{longtable}\normalsize\newpage\section{Wrangling and row accounting}\begin{center}\small\begin{tabular}{llll}\toprule Historical rule & Before & After & Excluded\\\midrule 
+Six complete signing seasons 2015/16 through 2020/21 & 7172 & 5820 & 1352\\
+Unambiguous player origin destination season corroborat & 5820 & 2316 & 3504\\
+Supplement identifies non-loan non-return non-retiremen & 2316 & 2314 & 2\\
+Destination league from transfer-season listing is big  & 2314 & 2015 & 299\\
+Age 18 through 35 at signing & 2015 & 1994 & 21\\
+At least 25 observed destination matches and valid play & 1994 & 1967 & 27\\
+Prior domestic league appearance recorded; do not imput & 1967 & 1293 & 674\\
+Three-year valuation within 180 days before anniversary & 1293 & 1288 & 5\\
+At least 95\% of observed club fixtures have 11 or more  & 1288 & 1282 & 6\\\bottomrule\end{tabular}\end{center}\normalsize
+The historical branch yields 1,282 signings. The extension is a separate branch of source-matched later signings, not the next filter on those rows. Source matching uses player ID, season and normalized exact buyer/seller names; ambiguous keys are excluded. The two branches are combined on unique signing keys.
+
+\begin{center}\small\begin{tabular}{lllllll}\toprule New season & Matched & Non-loan & Age/exposure & Prior & Valuation & Final\\\midrule 
+2021/22 & 288 & 288 & 276 & 211 & 211 & 211\\
+2022/23 & 405 & 405 & 386 & 309 & 281 & 281\\\bottomrule\end{tabular}\end{center}\normalsize
+Original 1,282 + 211 + 281 = 1,774. Every retained model row has complete inputs and both targets. One missing signing valuation affects only growth and joint-outcome summaries (n=1,773). Raw files and old processed outcomes remain untouched. Counts, date windows, hashes, coverage tests and equations are checked by scripts. All observed league-position groups are retained; optional display filters do not remove model observations.
+
+\section{AI use statement}OpenAI Codex wrote and ran Python code, assembled documentation, generated charts and draft prose, prepared LaTeX and HTML, and maintained the project record. Ahmed Zakzouk supplied the football business objective, position-by-source-league emphasis, club-context audience and decisions on outcomes, fee bands, coverage comparisons and recency. Review decisions were made after an initial draft existed; retrospective explanations are not represented as preregistered expectations. Checks cover exact joins, row accounting, predictor timing, explicit equation arithmetic, metrics and consistency. Student review and the personal postmortem remain pending. The original AI-written reflection example is not a completed personal assessment.
+
+\newpage\section{Fitted equations and slope interpretations}\subsection*{Valuation, EUR million}\[\widehat{y}=42.45291+0.61118\,Fee_m-1.37758\,Age+2.06913\,PriorMin_k+\sum_j b_jI_j.\]Baselines: Belgium source league, High prior buying-club strength and signing season 2015/16. Each indicator coefficient below adds to the equation when that category applies. Numeric slopes use fee EURm, age years and prior minutes in thousands.
+
+\begin{center}\small\begin{tabular}{lll}\toprule Term & Estimate & Player-cluster SE\\\midrule 
+Intercept & 42.452914 & 3.244292\\
+Source Denmark versus Belgium & -4.283833 & 1.720844\\
+Source Spain versus Belgium & -0.564614 & 1.711444\\
+Source France versus Belgium & 1.246003 & 1.552321\\
+Source England versus Belgium & 0.886409 & 1.735899\\
+Source Italy versus Belgium & -1.275577 & 1.599339\\
+Source Germany versus Belgium & -0.420170 & 1.688533\\
+Source Netherlands versus Belgium & -2.871288 & 1.785478\\
+Source OTHER versus Belgium & -2.668735 & 1.726146\\
+Source Portugal versus Belgium & -1.176238 & 2.052541\\
+Source Origin unobserved versus Belgium & 0.352877 & 1.630090\\
+Buyer prior strength Low versus High & -3.475811 & 0.996212\\
+Buyer prior strength Middle versus High & -2.482058 & 1.031137\\
+Buyer prior strength Unobserved versus High & -1.608340 & 1.138739\\
+Signing season 2016/17 versus 2015/16 & 0.204759 & 1.750075\\
+Signing season 2017/18 versus 2015/16 & -5.586928 & 1.584031\\
+Signing season 2018/19 versus 2015/16 & -5.886488 & 1.538422\\
+Signing season 2019/20 versus 2015/16 & -4.790942 & 1.547611\\
+Signing season 2020/21 versus 2015/16 & -3.153564 & 1.570708\\
+Signing season 2021/22 versus 2015/16 & -4.251807 & 1.622671\\
+Signing season 2022/23 versus 2015/16 & -3.710588 & 1.623069\\
+Recorded fee per EUR1 million & 0.611182 & 0.038779\\
+Age per year & -1.377583 & 0.100351\\
+Prior league minutes per 1000 & 2.069134 & 0.385473\\\bottomrule\end{tabular}\end{center}\normalsize
+Baseline intercept 42.4529; zero age, fee and prior minutes is not a realistic recruit.
+
+Holding the included predictors fixed, source denmark versus belgium is associated with -4.284 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source spain versus belgium is associated with -0.565 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source france versus belgium is associated with 1.246 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source england versus belgium is associated with 0.886 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source italy versus belgium is associated with -1.276 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source germany versus belgium is associated with -0.420 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source netherlands versus belgium is associated with -2.871 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source other versus belgium is associated with -2.669 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source portugal versus belgium is associated with -1.176 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source origin unobserved versus belgium is associated with 0.353 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, buyer prior strength low versus high is associated with -3.476 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, buyer prior strength middle versus high is associated with -2.482 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, buyer prior strength unobserved versus high is associated with -1.608 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2016/17 versus 2015/16 is associated with 0.205 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2017/18 versus 2015/16 is associated with -5.587 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2018/19 versus 2015/16 is associated with -5.886 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2019/20 versus 2015/16 is associated with -4.791 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2020/21 versus 2015/16 is associated with -3.154 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2021/22 versus 2015/16 is associated with -4.252 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2022/23 versus 2015/16 is associated with -3.711 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, recorded fee per eur1 million is associated with 0.611 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, age per year is associated with -1.378 EUR million in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, prior league minutes per 1000 is associated with 2.069 EUR million in the fitted outcome. Association, not causation.
+
+\subsection*{Sporting probability}\[\widehat{y}=-0.42584+0.00465\,Fee_m+0.02623\,Age+0.09363\,PriorMin_k+\sum_j b_jI_j.\]Baselines: Belgium source league, High prior buying-club strength and signing season 2015/16. Each indicator coefficient below adds to the equation when that category applies. Numeric slopes use fee EURm, age years and prior minutes in thousands.
+
+\begin{center}\small\begin{tabular}{lll}\toprule Term & Estimate & Player-cluster SE\\\midrule 
+Intercept & -0.425840 & 0.100331\\
+Source Denmark versus Belgium & -0.168638 & 0.082989\\
+Source Spain versus Belgium & -0.018929 & 0.062616\\
+Source France versus Belgium & -0.008518 & 0.059813\\
+Source England versus Belgium & 0.031197 & 0.061565\\
+Source Italy versus Belgium & -0.078646 & 0.058762\\
+Source Germany versus Belgium & 0.006759 & 0.061528\\
+Source Netherlands versus Belgium & -0.098545 & 0.067922\\
+Source OTHER versus Belgium & -0.108147 & 0.075362\\
+Source Portugal versus Belgium & -0.064225 & 0.072098\\
+Source Origin unobserved versus Belgium & 0.036152 & 0.071780\\
+Buyer prior strength Low versus High & 0.240617 & 0.031263\\
+Buyer prior strength Middle versus High & 0.173639 & 0.028743\\
+Buyer prior strength Unobserved versus High & 0.277678 & 0.048153\\
+Signing season 2016/17 versus 2015/16 & -0.110767 & 0.051769\\
+Signing season 2017/18 versus 2015/16 & -0.069867 & 0.049459\\
+Signing season 2018/19 versus 2015/16 & -0.074348 & 0.050760\\
+Signing season 2019/20 versus 2015/16 & -0.058108 & 0.048266\\
+Signing season 2020/21 versus 2015/16 & -0.086276 & 0.052908\\
+Signing season 2021/22 versus 2015/16 & -0.052599 & 0.049975\\
+Signing season 2022/23 versus 2015/16 & -0.178558 & 0.048518\\
+Recorded fee per EUR1 million & 0.004654 & 0.000683\\
+Age per year & 0.026227 & 0.003617\\
+Prior league minutes per 1000 & 0.093626 & 0.013600\\\bottomrule\end{tabular}\end{center}\normalsize
+Baseline intercept -0.4258; zero age, fee and prior minutes is not a realistic recruit.
+
+Holding the included predictors fixed, source denmark versus belgium is associated with -16.864 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source spain versus belgium is associated with -1.893 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source france versus belgium is associated with -0.852 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source england versus belgium is associated with 3.120 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source italy versus belgium is associated with -7.865 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source germany versus belgium is associated with 0.676 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source netherlands versus belgium is associated with -9.854 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source other versus belgium is associated with -10.815 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source portugal versus belgium is associated with -6.423 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, source origin unobserved versus belgium is associated with 3.615 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, buyer prior strength low versus high is associated with 24.062 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, buyer prior strength middle versus high is associated with 17.364 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, buyer prior strength unobserved versus high is associated with 27.768 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2016/17 versus 2015/16 is associated with -11.077 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2017/18 versus 2015/16 is associated with -6.987 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2018/19 versus 2015/16 is associated with -7.435 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2019/20 versus 2015/16 is associated with -5.811 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2020/21 versus 2015/16 is associated with -8.628 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2021/22 versus 2015/16 is associated with -5.260 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, signing season 2022/23 versus 2015/16 is associated with -17.856 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, recorded fee per eur1 million is associated with 0.465 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, age per year is associated with 2.623 percentage points in the fitted outcome. Association, not causation.
+
+Holding the included predictors fixed, prior league minutes per 1000 is associated with 9.363 percentage points in the fitted outcome. Association, not causation.
+
+\newpage\section{Full numeric correlations}Pairwise observation counts are supplied in the replication tables. This includes measured and derived numeric fields while omitting linkage IDs and duplicate unit versions. A correlation with an outcome-derived field is not evidence that the field is a valid recruitment-time predictor.
+
+\begin{figure}[H]\centering\includegraphics[width=0.98\linewidth,height=7.4in,keepaspectratio]{figures/13_full_correlations.png}\caption{Full numeric correlation matrix. Source: own processed data. Pairwise counts vary by field; see saved count matrix. Exit measures cover the historical subset. Derived outcomes may correlate mechanically.}\label{fig:13_full_correlations}\end{figure}
+\end{document}

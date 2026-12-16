@@ -1,0 +1,13 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "duckdb": "2.0.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.10.8",
+    "statsmodels": "0.15.0",
+    "python-docx": "1.2.0",
+    "PyMuPDF": "1.26.6"
+  },
+  "external": "pdfLaTeX and BibTeX for report compilation; browser QA uses optional Playwright."
+}

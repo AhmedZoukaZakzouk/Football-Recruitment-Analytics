@@ -247,6 +247,11 @@
       "id": "12_observed_surplus",
       "title": "Observed sale surplus covers a selective minority",
       "caption": "Source: corroborated non-loan first departures, n=202. Historical 2015/16\u20132020/21 cohort only. Excludes wages and other costs; not total profit."
+    },
+    {
+      "id": "13_full_correlations",
+      "title": "Full numeric correlation matrix",
+      "caption": "Source: own processed data. Pairwise counts vary by field; see saved count matrix. Exit measures cover the historical subset. Derived outcomes may correlate mechanically."
     }
   ]
 }
