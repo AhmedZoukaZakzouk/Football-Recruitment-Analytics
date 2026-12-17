@@ -11,8 +11,12 @@ Ahmed Zakzouk, BUAN 314–370. Consolidated review, December 15, 2026.
 - [Requirements progress](documentation/submission_readiness_20261215.md)
 - [Personal postmortem](documentation/postmortem.md) — student work pending.
 - [Current model summaries and checks](output/extended/)
+- [Source register](documentation/source_register.md)
+- [Slides PDF](presentation/AZakzouk_Football_Recruitment_Slides_Corrected.pdf)
+- [Prompt log](documentation/prompt_log.md)
+- [Fresh-copy replication check](documentation/replication_check.md)
 
-The recorded presentation was waived by the December 9 announcement. The earlier slide PDF is preserved in presentation/ as a separate historical draft; it is not claimed updated or independently waived.
+The recorded presentation was waived by the December 9 announcement. The December 16 slides PDF summarizes the current results and is marked for review.
 
 ## Three problem statements
 
@@ -29,16 +33,16 @@ The recorded presentation was waived by the December 9 announcement. The earlier
 4. Open `report/current/main.pdf` and `docs/index.html`; inspect `output/extended/validation.json` and `consolidation_check.json`. The strict 0.20 correlation screen is a disclosed concern (sporting target–age = 0.194; course wording is approximate), not a hidden pass.
 5. For the required Overleaf step, upload the separate source ZIP, compile main.tex, review the PDF, and synchronize any edits back to report/current/. Public deployment and fresh-copy verification happen after account setup.
 
-The raw database is about 201 MiB. Download time depends on connection speed. Local analysis is fast enough to rerun during review; the local consolidated build completed in about 70 seconds with raw files cached; the public fresh-copy run is still pending. Raw data are excluded from Git and the delivered ZIP. Hash mismatches stop execution. Academic-use/original collection and supplemental data reuse permissions remain unresolved; no public release is authorized by this README.
+The raw database is about 201 MiB. [The source register](documentation/source_register.md) documents which inputs support the original and extended signing cohorts. Download time depends on connection speed. A fresh local clone completed the master build in 98.8 seconds, including source downloads. Check the GitHub-hosted copy once published. Raw data are excluded from Git and the delivered ZIP. Hash mismatches stop execution. Academic-use/original collection and supplemental data reuse permissions remain unresolved; no public release is authorized by this README.
 
 ## Folder map and run order
 - data/raw/: original checksum-verified source bytes (downloaded; excluded from archive/Git).
-- data/processed/: historical cohort and expanded analytical datasets; contain private join keys pending publication review.
+- data/processed/: working cohorts generated locally, with linkage keys kept outside Git.
 - output/extended/: authoritative current tables, metrics, figures, page data and validation.
 - report/current/: current LaTeX source, section files, bibliography and report figures.
 - docs/index.html: single offline interactive file, with its own CSS/JavaScript and no remote assets.
 - documentation/: provenance, decisions, codebook, wrangling, prompt record, evidence and readiness audit.
-- presentation/: earlier draft retained separately.
+- presentation/: slide PDF for the current analysis.
 
 | Scripts | Reads | Writes / purpose |
 |---|---|---|
