@@ -12,3 +12,9 @@ __pycache__/
 .venv/
 documentation/research_20261207/
 presentation/.build*/
+
+# Rebuilt intermediate data with source linkage keys
+data/processed/
+output/**/analysis_rows.csv
+documentation/recency_review/unmatched_club_pairs.csv
+*.blg

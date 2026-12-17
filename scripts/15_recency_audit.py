@@ -14,7 +14,7 @@ def fetch(path):
  if path in expected_sources:assert actual==expected_sources[path],'Pinned supplemental bytes changed; review before continuing.'
  return {'path':path,'url':url,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size}
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:files=list(pool.map(fetch,paths))
-(O/'source_manifest.json').write_text(json.dumps({'retrieved':'2026-12-14','commit':commit,'files':files,'status':'Candidate source, not yet adopted; no explicit license verified; names kept only in raw/memory matching.'},indent=2))
+(O/'source_manifest.json').write_text(json.dumps({'retrieved':'2026-12-14','commit':commit,'files':files,'status':'Pinned supplement for the 2021/22 and 2022/23 extension. No explicit data license verified. Names used only in source matching.'},indent=2))
 s=pd.concat([pd.read_csv(raw/x) for x in paths],ignore_index=True)
 c=duckdb.connect(str(R/'data/raw/transfermarkt-datasets.duckdb'),read_only=True)
 clubs=c.sql('select club_id,name from clubs').df();clubs['club_id']=pd.to_numeric(clubs.club_id);names=clubs.set_index('club_id').name.to_dict()
