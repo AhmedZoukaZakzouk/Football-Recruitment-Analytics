@@ -6,7 +6,7 @@ Ahmed Zakzouk, BUAN 314–370. December 16, 2026.
 
 ## Open the deliverables
 - [Final research report (PDF)](report/current/AZakzouk_Football_Recruitment_Report.pdf)
-- [Offline interactive report](docs/index.html) — open locally; public Pages URL pending.
+- [Interactive report](https://ahmedzoukazakzouk.github.io/Football-Recruitment-Analytics/)
 - [Project workbook](Football_Recruitment_Project_Workbook.docx)
 - [Requirements progress](documentation/submission_readiness_20261215.md)
 - [Personal postmortem](documentation/postmortem.md)
