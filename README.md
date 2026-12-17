@@ -12,7 +12,7 @@ Ahmed Zakzouk, BUAN 314–370. December 16, 2026.
 - [Personal postmortem](documentation/postmortem.md)
 - [Current model summaries and checks](output/extended/)
 - [Source register](documentation/source_register.md)
-- [Slides PDF](presentation/AZakzouk_Football_Recruitment_Slides.pdf)
+- [Slides PDF](Presentation/AZakzouk_Football_Recruitment_Slides.pdf)
 - [Prompt log](documentation/prompt_log.md)
 - [Fresh-copy replication check](documentation/replication_check.md)
 
