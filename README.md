@@ -5,7 +5,7 @@ Ahmed Zakzouk, BUAN 314–370. December 16, 2026.
 **Current analysis: 1,774 signings, 1,338 players.** The project compares first-year playing contribution and three-year estimated market value to inform football recruitment.
 
 ## Open the deliverables
-- [Current report PDF](report/current/main.pdf)
+- [Final research report (PDF)](report/current/AZakzouk_Football_Recruitment_Report.pdf)
 - [Offline interactive report](docs/index.html) — open locally; public Pages URL pending.
 - [Project workbook](Football_Recruitment_Project_Workbook.docx)
 - [Requirements progress](documentation/submission_readiness_20261215.md)
